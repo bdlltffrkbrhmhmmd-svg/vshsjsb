@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+// ملاحظة: لفتح الروابط فعلياً ستحتاج لإضافة url_launcher: ^6.1.0 في ملف pubspec.yaml
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: ControlPanel(),
+    );
+  }
+}
+
+class ControlPanel extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('لوحة التحكم'),
+        centerTitle: true,
+        backgroundColor: Colors.blueAccent,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // زر القناة الرسمية
+            _buildCustomButton(
+              text: "القناة الرسمية",
+              icon: Icons.campaign,
+              color: Colors.blue,
+              onTap: () {
+                // ضع رابط القناة هنا
+                print("فتح القناة الرسمية");
+              },
+            ),
+            const SizedBox(height: 15),
+
+            // زر المجموعة الرسمية
+            _buildCustomButton(
+              text: "المجموعة الرسمية",
+              icon: Icons.group,
+              color: Colors.green,
+              onTap: () {
+                // ضع رابط المجموعة هنا
+                print("فتح المجموعة الرسمية");
+              },
+            ),
+            const SizedBox(height: 15),
+
+            // زر التواصل مع المطور
+            _buildCustomButton(
+              text: "تواصل مع المطور",
+              icon: Icons.contact_support,
+              color: Colors.orange,
+              onTap: () {
+                // ضع رابط التواصل (تليجرام أو واتساب) هنا
+                print("التواصل مع المطور");
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ودجت مخصصة لإنشاء الأزرار بشكل موحد
+  Widget _buildCustomButton({
+    required String text,
+    required IconData icon,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return SizedBox(
+      width: double.infinity,
+      height: 60,
+      child: ElevatedButton.icon(
+        onPressed: onTap,
+        icon: Icon(icon, color: Colors.white),
+        label: Text(
+          text,
+          style: const TextStyle(fontSize: 18, color: Colors.white),
+        ),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: color,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(15),
+          ),
+          elevation: 5,
+        ),
+      ),
+    );
+  }
+}
